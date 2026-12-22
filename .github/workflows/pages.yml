@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Publishes the Montpellier map at the site root and the Logbook app at /logbook/.
+# Publishes the Montpellier map at the site root, the Logbook app at /logbook/
+# and the citizenship quiz at /citizenship/.
 on:
   push:
     branches: [main]
@@ -33,9 +34,10 @@ jobs:
           npm run build
       - name: Assemble site
         run: |
-          mkdir -p _site/logbook
+          mkdir -p _site/logbook _site/citizenship
           cp index.html _site/
           cp -r logbook/dist/. _site/logbook/
+          cp -r citizenship/. _site/citizenship/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
