@@ -63,7 +63,9 @@ section{padding:26px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #opts svg{flex:none;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 #fb{margin-top:14px;border-radius:12px;padding:14px 16px;background:var(--okbg)}#fb.bad{background:var(--nobg)}#fb h2{margin-bottom:4px}#fb .now{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px}#fb .pg{color:var(--soft);font-size:15px;margin-top:8px}
 .pic{margin:0 0 14px;border-radius:12px;overflow:hidden}.pic .ico{width:110px}.pic img{display:block;max-width:100%;max-height:250px;border-radius:12px}#fb .pic{margin:12px 0 0}
-.map{position:relative;aspect-ratio:1194/980;max-width:440px}.map div{position:absolute;inset:0}.map img{position:absolute;inset:0;width:100%;height:100%;max-height:none;border-radius:0}
+.map{position:relative;aspect-ratio:1194/980;max-width:560px;background:#e3eff6}.map img{position:absolute;inset:0;width:100%;height:100%;max-height:none;border-radius:0}
+.date{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--khaki)}.date strong{display:block;font-size:34px;line-height:1.1}.date em{font-style:normal;font-weight:600;display:block;margin-bottom:4px}
+.tl{position:relative;height:36px;margin:10px 14px 0 10px;border-top:3px solid var(--soft)}.tl i{position:absolute;top:-10px;width:17px;height:17px;border-radius:50%;background:#d6249f;margin-left:-8px;border:2px solid var(--khaki)}.tl span{position:absolute;top:8px;font-size:13px;transform:translateX(-50%);color:var(--ink)}
 #foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}#foot .w{display:flex;gap:10px}#back{flex:none}
 #score{font-size:clamp(56px,18vw,96px);line-height:1;font-weight:800;margin:6px 0}
 .rev{border-top:1px solid var(--line);padding:14px 0}.rev b{display:block;margin-bottom:6px}.rev p{padding:6px 10px;border-radius:8px;margin-top:4px}.rev .r{background:var(--okbg)}.rev .x{background:var(--nobg)}
@@ -81,6 +83,8 @@ const SVG=new Set(["acad", "arch", "badge", "bailey", "banting", "beaver", "brid
 const Q={},ALL=[],BY={};
 for(const[id,t,b]of TOPICS){BY[id]=[];b.trim().split('\n').forEach((l,i)=>{const f=l.split('|'),tf=f[2]=='T'||f[2]=='F',r=tf?f.slice(3):f.slice(6);
  const k=id+(i+1),im=r[1]||'';Q[k]={k,t,p:f[0],q:f[1],tf,a:tf?(f[2]=='T'?'True':'False'):f[2],o:tf?['True','False']:f.slice(2,6),h:r[0],im:im.replace('?',''),pre:im[0]=='?',now:r[2]};ALL.push(k);BY[id].push(k)})}
+const DT={};DATES.forEach((d,i)=>{const k='date'+(i+1),same=DATES.filter(x=>x[0]==d[0]).length,ys=[...new Set(DATES.map(x=>x[0]))].filter(y=>Math.abs(y-d[0])>1).sort((a,b)=>Math.abs(a-d[0])-Math.abs(b-d[0])).slice(0,7);
+ DT[k]=d;d[3].forEach(q=>DT[q]=d);(BY.dates=BY.dates||[]).push(k);Q[k]={k,t:'Dates',q:'In which year? '+d[1],a:String(d[0]),ys,h:'',im:''}});
 const N=ALL.length,PR=['NL','PE','NS','NB','QC','ON','MB','SK','AB','BC','YT','NT','NU'];
 const NAME={NL:'Newfoundland and Labrador',PE:'Prince Edward Island',NS:'Nova Scotia',NB:'New Brunswick',QC:'Quebec',ON:'Ontario',MB:'Manitoba',SK:'Saskatchewan',AB:'Alberta',BC:'British Columbia',YT:'Yukon',NT:'Northwest Territories',NU:'Nunavut'};
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -98,11 +102,11 @@ const merge=o=>{o=clean(o);if(!o)return;for(const k in o.st)if(!S.st[k]||o.st[k]
  for(const d in o.days)S.days[d]=Math.max(S.days[d]||0,o.days[d]);if(o.at>S.at)S.per=o.per};
 const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('sync').textContent='This phone is not letting the app save progress.'}},push=()=>{};
 const week=()=>{const g=Math.floor((dn(day())-dn(S.wk.s))/7);if(g>0){const x=new Date();x.setDate(x.getDate()-(dn(day())-dn(S.wk.s)-g*7));S.wk={s:day(x),d:0}}};
-const missed=()=>ALL.filter(k=>{const s=S.st[k];return s&&s.s>s.c&&s.k<2}).sort((a,b)=>S.st[a].t-S.st[b].t);
+const missed=()=>[...ALL,...BY.dates].filter(k=>{const s=S.st[k];return s&&s.s>s.c&&s.k<2}).sort((a,b)=>S.st[a].t-S.st[b].t);
 const size=()=>Math.ceil(N/(S.per==2?7:3.5));
 const show=v=>{for(const i of['home','quiz','end'])$(i).hidden=i!=v;scrollTo(0,0)};
-const mapEl=(p,cls)=>{const m=el('div',null,'map pic '+(cls||'')),d=el('div'),z={PE:[85,74.5],NS:[84.5,79],NB:[80,77]}[p];for(const s of['map.jpg','ov-'+p+'.png']){const i=el('img');i.src='i/'+s;i.alt='';d.append(i)}if(z){d.style.transformOrigin=z[0]+'% '+z[1]+'%';d.style.transform=`scale(${p=='PE'?4.5:2.6})`}m.append(d);return m};
-const pic=(q,named)=>{if(q.im.startsWith('map:')){const m=mapEl(q.im.slice(4));m.setAttribute('role','img');m.setAttribute('aria-label',named?NAME[q.im.slice(4)]+' highlighted on the map':'Map of Canada with one province or territory highlighted');return m}const f=el('div',null,'pic'),i=el('img');const v=SVG.has(q.im);i.src='i/'+q.im+(v?'.svg':'.jpg');i.alt=v?'':'Picture from the study guide';if(v)i.className='ico';if(/^f[A-Z]/.test(q.im))i.style.width='190px';f.append(i);return f};
+const mapEl=(p,named)=>{const m=el('div',null,'map pic');for(const s of['base','hi-'+p].concat(named?'labels':[])){const i=el('img');i.src='i/'+s+'.png';i.alt='';m.append(i)}return m};
+const pic=(q,named)=>{if(q.im.startsWith('map:')){const m=mapEl(q.im.slice(4),named);m.setAttribute('role','img');m.setAttribute('aria-label',named?NAME[q.im.slice(4)]+' highlighted on the map':'Map of Canada with one province or territory highlighted');return m}const f=el('div',null,'pic'),i=el('img');const v=SVG.has(q.im);i.src='i/'+q.im+(v?'.svg':'.jpg');i.alt=v?'':'Picture from the study guide';if(v)i.className='ico';if(/^f[A-Z]/.test(q.im))i.style.width='190px';f.append(i);return f};
 let mockT;
 function home(){clearInterval(mockT);week();show('home');
  const done=N-S.lap.q.length,x=Math.floor(done/N*13);
@@ -115,7 +119,7 @@ function home(){clearInterval(mockT);week();show('home');
  $('today').textContent=(t?`Today: ${t} of ${S.per} done. `:`Today: ${S.per==2?'two quizzes':'one quiz'} to do. `)+(left?`${left} answers left to finish both laps by ${end.toLocaleDateString('en-CA',{weekday:'long',day:'numeric',month:'long'})}.`:'Both laps finished this week.');
  const m=missed();$('missn').textContent=m.length?`${m.length} to fix`:'None waiting';$('miss').disabled=!m.length;$('miss').style.opacity=m.length?1:.6;
  $('p2').textContent=`Twice a day, ${Math.ceil(N/7)} each`;$('p1').textContent=`Once a day, ${Math.ceil(N/3.5)}`;$('p2').setAttribute('aria-pressed',S.per==2);$('p1').setAttribute('aria-pressed',S.per==1);
- const T=$('topics');T.textContent='';for(const[id,t]of TOPICS){const r=BY[id].filter(k=>S.st[k]&&S.st[k].k>0).length,c=BY[id].length,b=el('button'),s=el('span'),g=el('div',null,'bar'),f=el('b');s.append(el('strong',t),el('em',`${r} of ${c} right`));f.style.width=r/c*100+'%';g.append(f);b.append(s,g);b.onclick=()=>begin('topic',shuf(BY[id]));T.append(b)}
+ const T=$('topics');T.textContent='';for(const[id,t]of[['dates','Dates'],...TOPICS]){const r=BY[id].filter(k=>S.st[k]&&S.st[k].k>0).length,c=BY[id].length,b=el('button'),s=el('span'),g=el('div',null,'bar'),f=el('b');s.append(el('strong',t),el('em',`${r} of ${c} right`));f.style.width=r/c*100+'%';g.append(f);b.append(s,g);b.onclick=()=>begin('topic',shuf(BY[id]));T.append(b)}
 }
 function begin(kind,q){S.quiz={kind,q,i:0,n:q.length,ok:0,first:{},bad:[]};if(kind=='mock'){S.quiz.ans=q.map(()=>null);S.quiz.ord=q.map(k=>Q[k].tf?Q[k].o:shuf(Q[k].o));S.quiz.end=Date.now()+27e5}save();ask()}
 function lapQuiz(){if(!S.lap.q.length)S.lap={n:S.lap.n+1,q:shuf(ALL)};const main=S.lap.q.slice(0,size()),old=missed().filter(k=>!main.includes(k)).slice(0,5);const q=[...main];old.forEach((k,i)=>q.splice((i+1)*7+i,0,k));begin('lap',q)}
@@ -127,12 +131,15 @@ function ask(){const z=S.quiz;if(!z)return home();const mock=z.kind=='mock';if(!
  $('pb').style.width=z.i/z.q.length*100+'%';$('cnt').textContent=`${z.i+1} of ${z.q.length}`;
  $('q').textContent=q.tf?'True or false? '+q.q:q.q;$('qp').textContent='';if(q.pre)$('qp').append(pic(q));
  $('fb').hidden=true;const O=$('opts');O.textContent='';
- (mock?z.ord[z.i]:q.tf?q.o:shuf(q.o)).forEach(o=>{const b=el('button');b.append(el('span',o));b.dataset.o=o;b.onclick=()=>mock?pick(o):answer(o);if(mock&&z.ans[z.i]==o)b.className='sel';O.append(b)});
+ (mock?z.ord[z.i]:q.tf?q.o:q.ys?[q.a,...shuf(q.ys).slice(0,3).map(String)].sort():shuf(q.o)).forEach(o=>{const b=el('button');b.append(el('span',o));b.dataset.o=o;b.onclick=()=>mock?pick(o):answer(o);if(mock&&z.ans[z.i]==o)b.className='sel';O.append(b)});
  $('back').hidden=!mock||!z.i;$('next').hidden=!mock;$('foot').hidden=!mock;$('next').textContent=mock&&z.i==z.q.length-1?'Finish test':'Next question';
  if(mock){const f=()=>{const s=Math.max(0,Math.round((z.end-Date.now())/1e3));$('cnt').textContent=`${z.i+1} of 20, ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(mockT);finish()}};mockT=setInterval(f,1e3);f()}
  const nx=Q[z.q[z.i+1]];if(nx&&nx.im&&!nx.im.startsWith('map'))new Image().src='i/'+nx.im+(SVG.has(nx.im)?'.svg':'.jpg');
 }
 function pick(o){const z=S.quiz;z.ans[z.i]=o;save();for(const b of $('opts').children)b.className=b.dataset.o==o?'sel':''}
+/* the trick for a date, with a dot on a small timeline */
+const dateBox=d=>{const b=el('div',null,'date'),t=el('div',null,'tl'),at=y=>Math.max(0,Math.min(100,(y-1590)/430*100));b.append(el('strong',d[0]),el('em',d[1]),el('p',d[2]));t.setAttribute('aria-hidden','true');
+ for(const y of[1608,1759,1867,1982]){const s=el('span',y);s.style.left=at(y)+'%';t.append(s)}const i=el('i');i.style.left=at(d[0])+'%';t.append(i);b.append(t);return b};
 const mark=ok=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('viewBox','0 0 24 24');p.setAttribute('d',ok?'M4 13l5 5L20 6':'M5 5l14 14M19 5L5 19');s.append(p);return s};
 function answer(o){if(answered)return;answered=true;const z=S.quiz,q=cur,ok=o==q.a;record(q.k,ok);
  if(!(q.k in z.first)){z.first[q.k]=ok;if(ok)z.ok++;else z.bad.push([q.k,o]);
@@ -142,9 +149,11 @@ function answer(o){if(answered)return;answered=true;const z=S.quiz,q=cur,ok=o==q
  for(const b of $('opts').children){b.disabled=true;if(b.dataset.o==q.a){b.className='ok';b.append(mark(true))}else if(b.dataset.o==o){b.className='no';b.append(mark(false))}else b.className='dim'}
  const F=$('fb');F.textContent='';F.className=ok?'':'bad';F.append(el('h2',ok?'Correct':'Not quite'));
  if(!ok){const p=el('p');p.append('The answer is ',el('strong',q.a+(/[.!?]$/.test(q.a)?'':'.')));F.append(p)}
- F.append(el('p',q.h));
- if(q.now){const p=el('p',null,'now');p.append(el('strong','Changed since the guide: '),q.now);F.append(p)}
- if(q.im&&!q.pre)F.append(pic(q,true));F.append(el('p','Study guide, page '+q.p,'pg'));F.hidden=false;
+ if(q.h)F.append(el('p',q.h));
+ if(q.pre&&q.im.startsWith('map:'))$('qp').replaceChildren(pic(q,true));
+ const D=DT[q.k];if(D)F.append(dateBox(D));
+ if(q.now){const p=el('p',null,'now');p.append(el('strong','Today: '),q.now);F.append(p)}
+ if(q.im&&!q.pre)F.append(pic(q,true));if(q.p)F.append(el('p','Study guide, page '+q.p,'pg'));F.hidden=false;
  $('pb').style.width=z.i/z.q.length*100+'%';$('foot').hidden=false;$('next').hidden=false;$('next').textContent=z.i>=z.q.length?'See your score':'Next question';
  $('next').focus({preventScroll:true});requestAnimationFrame(()=>{const r=F.getBoundingClientRect(),h=innerHeight-$('foot').offsetHeight;if(r.bottom>h)scrollBy({top:Math.min(r.bottom-h+12,$('opts').getBoundingClientRect().top-70),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
 function finish(){const z=S.quiz;clearInterval(mockT);const mock=z.kind=='mock';let n=z.n;
