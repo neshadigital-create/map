@@ -2,6 +2,7 @@
 
 Practice quiz for the Canadian citizenship test, written from the *Discover Canada* study guide. Plain HTML and JavaScript, no build step. Works offline; progress stays on the phone (Back up / Restore on the home screen).
 
+- `visuals.js`: picture reminders and flag descriptions.
 - `questions.js`: one question per line, format described at the top. Add new questions at the end of a chapter.
 - `sw.js`: change `VERSION` whenever any file changes, and list new files in `FILES`.
 

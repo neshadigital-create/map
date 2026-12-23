@@ -64,6 +64,11 @@ section{padding:26px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #fb{margin-top:14px;border-radius:12px;padding:14px 16px;background:var(--okbg)}#fb.bad{background:var(--nobg)}#fb h2{margin-bottom:4px}#fb .now{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px}#fb .pg{color:var(--soft);font-size:15px;margin-top:8px}
 .pic{margin:0 0 14px;border-radius:12px;overflow:hidden}.pic .ico{width:110px}.pic img{display:block;max-width:100%;max-height:250px;border-radius:12px}#fb .pic{margin:12px 0 0}
 .map{position:relative;aspect-ratio:1194/980;max-width:560px;background:#e3eff6}.map img{position:absolute;inset:0;width:100%;height:100%;max-height:none;border-radius:0}
+.vis{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.vis div{flex:1 1 84px;max-width:150px;background:var(--card);border-radius:10px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.25;font-weight:600}.vis img{display:block;width:44px;height:44px;margin:0 auto 6px}.vis .fl{flex-basis:120px}.vis .fl img{width:100%;height:auto;border-radius:6px}
+.vis.cnt{display:grid;grid-template-columns:repeat(auto-fit,34px);gap:6px;background:var(--card);border-radius:10px;padding:10px}.vis.cnt img{width:32px;height:32px;margin:0}.vis.cnt span{grid-column:1/-1;font-weight:600;font-size:15px}
+.steps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:4px}.steps li{background:var(--card);border-radius:8px;padding:6px 10px;font-size:15px;font-weight:600}.steps li b{display:inline-block;width:1.6em}.steps .on{background:#d6249f;color:#fff}
+.dwg{margin-top:12px;background:var(--card);border-radius:10px;padding:12px;max-width:340px;font-size:15px;font-weight:600}.dwg svg{display:block;width:100%;height:auto}.dwg p{margin-top:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:14px;font-weight:400}.cal b{font-weight:800}.cal .on{background:#d6249f;color:#fff;border-radius:50%;font-weight:800}.cal span{padding:3px 0}
 .date{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--khaki)}.date strong{display:block;font-size:34px;line-height:1.1}.date em{font-style:normal;font-weight:600;display:block;margin-bottom:4px}
 .tl{position:relative;height:36px;margin:10px 14px 0 10px;border-top:3px solid var(--soft)}.tl i{position:absolute;top:-10px;width:17px;height:17px;border-radius:50%;background:#d6249f;margin-left:-8px;border:2px solid var(--khaki)}.tl span{position:absolute;top:8px;font-size:13px;transform:translateX(-50%);color:var(--ink)}
 #foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}#foot .w{display:flex;gap:10px}#back{flex:none}
@@ -75,18 +80,20 @@ section{padding:26px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 <div class="w" id="body"><p id="meta"></p><h1 id="q" tabindex="-1" style="outline:0"></h1><div id="qp"></div><div id="opts"></div><div id="fb" aria-live="polite" hidden></div></div>
 <div id="foot"><div class="w"><button id="back" hidden>Back</button><button class="go" id="next">Next question</button></div></div></main>
 <main id="end" hidden><div class="w" style="padding-top:28px;padding-bottom:40px"><h1 id="eh"></h1><p id="score"></p><p id="es"></p><div class="btns"><button class="go" id="e1"></button><button id="e2">Back to the map</button></div><div id="rev"></div></div></main>
-<script src="questions.js"></script>
+<script src="questions.js"></script><script src="visuals.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const SVG=new Set(["acad", "arch", "badge", "bailey", "banting", "beaver", "bridge", "caribou", "cars", "dam", "flag", "football", "fox", "fundy", "gables", "gretzky", "habs", "jury", "justice", "lights", "logan", "lumber", "nurse", "oil", "oscar", "parl", "peace", "police", "poppy", "port", "qcity", "rcmp", "rideau", "toronto", "vc", "wheat"]);
 const Q={},ALL=[],BY={};
+const NAMES={NL:'Newfoundland and Labrador',PE:'Prince Edward Island',NS:'Nova Scotia',NB:'New Brunswick',QC:'Quebec',ON:'Ontario',MB:'Manitoba',SK:'Saskatchewan',AB:'Alberta',BC:'British Columbia',YT:'Yukon',NT:'Northwest Territories',NU:'Nunavut'};
 for(const[id,t,b]of TOPICS){BY[id]=[];b.trim().split('\n').forEach((l,i)=>{const f=l.split('|'),tf=f[2]=='T'||f[2]=='F',r=tf?f.slice(3):f.slice(6);
  const k=id+(i+1),im=r[1]||'';Q[k]={k,t,p:f[0],q:f[1],tf,a:tf?(f[2]=='T'?'True':'False'):f[2],o:tf?['True','False']:f.slice(2,6),h:r[0],im:im.replace('?',''),pre:im[0]=='?',now:r[2]};ALL.push(k);BY[id].push(k)})}
+const pics=[];Object.keys(FLAGS).forEach(p=>{const k='flag'+p;pics.push(k);Q[k]={k,t:'Flags',q:'Which province or territory has this flag?',a:NAMES[p],o:[],fl:p,h:FLAGS[p],im:'f'+p,pre:true}});BY.flags=pics;
 const DT={};DATES.forEach((d,i)=>{const k='date'+(i+1),same=DATES.filter(x=>x[0]==d[0]).length,ys=[...new Set(DATES.map(x=>x[0]))].filter(y=>Math.abs(y-d[0])>1).sort((a,b)=>Math.abs(a-d[0])-Math.abs(b-d[0])).slice(0,7);
  DT[k]=d;d[3].forEach(q=>DT[q]=d);(BY.dates=BY.dates||[]).push(k);Q[k]={k,t:'Dates',q:'In which year? '+d[1],a:String(d[0]),ys,h:'',im:''}});
 const N=ALL.length,PR=['NL','PE','NS','NB','QC','ON','MB','SK','AB','BC','YT','NT','NU'];
-const NAME={NL:'Newfoundland and Labrador',PE:'Prince Edward Island',NS:'Nova Scotia',NB:'New Brunswick',QC:'Quebec',ON:'Ontario',MB:'Manitoba',SK:'Saskatchewan',AB:'Alberta',BC:'British Columbia',YT:'Yukon',NT:'Northwest Territories',NU:'Nunavut'};
+const NAME=NAMES;
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const day=(d=new Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
@@ -102,7 +109,7 @@ const merge=o=>{o=clean(o);if(!o)return;for(const k in o.st)if(!S.st[k]||o.st[k]
  for(const d in o.days)S.days[d]=Math.max(S.days[d]||0,o.days[d]);if(o.at>S.at)S.per=o.per};
 const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('sync').textContent='This phone is not letting the app save progress.'}},push=()=>{};
 const week=()=>{const g=Math.floor((dn(day())-dn(S.wk.s))/7);if(g>0){const x=new Date();x.setDate(x.getDate()-(dn(day())-dn(S.wk.s)-g*7));S.wk={s:day(x),d:0}}};
-const missed=()=>[...ALL,...BY.dates].filter(k=>{const s=S.st[k];return s&&s.s>s.c&&s.k<2}).sort((a,b)=>S.st[a].t-S.st[b].t);
+const missed=()=>[...ALL,...BY.dates,...BY.flags].filter(k=>{const s=S.st[k];return s&&s.s>s.c&&s.k<2}).sort((a,b)=>S.st[a].t-S.st[b].t);
 const size=()=>Math.ceil(N/(S.per==2?7:3.5));
 const show=v=>{for(const i of['home','quiz','end'])$(i).hidden=i!=v;scrollTo(0,0)};
 const mapEl=(p,named)=>{const m=el('div',null,'map pic');for(const s of['base','hi-'+p].concat(named?'labels':[])){const i=el('img');i.src='i/'+s+'.png';i.alt='';m.append(i)}return m};
@@ -119,7 +126,7 @@ function home(){clearInterval(mockT);week();show('home');
  $('today').textContent=(t?`Today: ${t} of ${S.per} done. `:`Today: ${S.per==2?'two quizzes':'one quiz'} to do. `)+(left?`${left} answers left to finish both laps by ${end.toLocaleDateString('en-CA',{weekday:'long',day:'numeric',month:'long'})}.`:'Both laps finished this week.');
  const m=missed();$('missn').textContent=m.length?`${m.length} to fix`:'None waiting';$('miss').disabled=!m.length;$('miss').style.opacity=m.length?1:.6;
  $('p2').textContent=`Twice a day, ${Math.ceil(N/7)} each`;$('p1').textContent=`Once a day, ${Math.ceil(N/3.5)}`;$('p2').setAttribute('aria-pressed',S.per==2);$('p1').setAttribute('aria-pressed',S.per==1);
- const T=$('topics');T.textContent='';for(const[id,t]of[['dates','Dates'],...TOPICS]){const r=BY[id].filter(k=>S.st[k]&&S.st[k].k>0).length,c=BY[id].length,b=el('button'),s=el('span'),g=el('div',null,'bar'),f=el('b');s.append(el('strong',t),el('em',`${r} of ${c} right`));f.style.width=r/c*100+'%';g.append(f);b.append(s,g);b.onclick=()=>begin('topic',shuf(BY[id]));T.append(b)}
+ const T=$('topics');T.textContent='';for(const[id,t]of[['dates','Dates'],['flags','Flags'],...TOPICS]){const r=BY[id].filter(k=>S.st[k]&&S.st[k].k>0).length,c=BY[id].length,b=el('button'),s=el('span'),g=el('div',null,'bar'),f=el('b');s.append(el('strong',t),el('em',`${r} of ${c} right`));f.style.width=r/c*100+'%';g.append(f);b.append(s,g);b.onclick=()=>begin('topic',shuf(BY[id]));T.append(b)}
 }
 function begin(kind,q){S.quiz={kind,q,i:0,n:q.length,ok:0,first:{},bad:[]};if(kind=='mock'){S.quiz.ans=q.map(()=>null);S.quiz.ord=q.map(k=>Q[k].tf?Q[k].o:shuf(Q[k].o));S.quiz.end=Date.now()+27e5}save();ask()}
 function lapQuiz(){if(!S.lap.q.length)S.lap={n:S.lap.n+1,q:shuf(ALL)};const main=S.lap.q.slice(0,size()),old=missed().filter(k=>!main.includes(k)).slice(0,5);const q=[...main];old.forEach((k,i)=>q.splice((i+1)*7+i,0,k));begin('lap',q)}
@@ -131,12 +138,32 @@ function ask(){const z=S.quiz;if(!z)return home();const mock=z.kind=='mock';if(!
  $('pb').style.width=z.i/z.q.length*100+'%';$('cnt').textContent=`${z.i+1} of ${z.q.length}`;
  $('q').textContent=q.tf?'True or false? '+q.q:q.q;$('qp').textContent='';if(q.pre)$('qp').append(pic(q));
  $('fb').hidden=true;const O=$('opts');O.textContent='';
- (mock?z.ord[z.i]:q.tf?q.o:q.ys?[q.a,...shuf(q.ys).slice(0,3).map(String)].sort():shuf(q.o)).forEach(o=>{const b=el('button');b.append(el('span',o));b.dataset.o=o;b.onclick=()=>mock?pick(o):answer(o);if(mock&&z.ans[z.i]==o)b.className='sel';O.append(b)});
+ (mock?z.ord[z.i]:q.tf?q.o:q.fl?shuf([q.a,...shuf(Object.keys(FLAGS).filter(p=>p!=q.fl)).slice(0,3).map(p=>NAMES[p])]):q.ys?[q.a,...shuf(q.ys).slice(0,3).map(String)].sort():shuf(q.o)).forEach(o=>{const b=el('button');b.append(el('span',o));b.dataset.o=o;b.onclick=()=>mock?pick(o):answer(o);if(mock&&z.ans[z.i]==o)b.className='sel';O.append(b)});
  $('back').hidden=!mock||!z.i;$('next').hidden=!mock;$('foot').hidden=!mock;$('next').textContent=mock&&z.i==z.q.length-1?'Finish test':'Next question';
  if(mock){const f=()=>{const s=Math.max(0,Math.round((z.end-Date.now())/1e3));$('cnt').textContent=`${z.i+1} of 20, ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(mockT);finish()}};mockT=setInterval(f,1e3);f()}
  const nx=Q[z.q[z.i+1]];if(nx&&nx.im&&!nx.im.startsWith('map'))new Image().src='i/'+nx.im+(SVG.has(nx.im)?'.svg':'.jpg');
 }
 function pick(o){const z=S.quiz;z.ans[z.i]=o;save();for(const b of $('opts').children)b.className=b.dataset.o==o?'sel':''}
+/* picture reminders, from visuals.js */
+const icon=(c)=>{const i=el('img');i.src='data:image/svg+xml,'+encodeURIComponent(ICONS[c]);i.alt='';return i};
+const flagTile=p=>{const d=el('div',null,'fl'),i=el('img');i.src='i/f'+p+'.jpg';i.alt='Flag of '+NAMES[p];d.append(i,NAMES[p]);return d};
+const drawn=(svg,cap)=>{const d=el('div',null,'dwg');if(svg)d.innerHTML=svg;if(cap)d.append(el('p',cap));return d};
+const DRAW={
+ row:a=>{const v=el('div',null,'vis');for(const[c,t]of a){const d=el('div');d.append(icon(c),t);v.append(d)}return v},
+ flags:a=>{const v=el('div',null,'vis');a.split(',').forEach(p=>v.append(flagTile(p)));return v},
+ count:a=>{const[n,c,t]=a.split(':'),v=el('div',null,'vis cnt');for(let i=0;i<n;i++)v.append(icon(c));v.append(el('span',t));return v},
+ steps:a=>{const[l,on]=a.split('!'),o=el('ol',null,'steps');l.split('>').forEach((t,i)=>{const li=el('li',null,on==i+1?'on':'');li.append(el('b',i+1),t);o.append(li)});return o},
+ pct:a=>{const[n,t]=a.split(':');let s='';for(let i=0;i<20;i++)s+=`<circle cx="${12+i%10*20}" cy="${i<10?12:34}" r="8" fill="${i<n/5?'#d6249f':'#c4ccd6'}"/>`;return drawn(`<svg viewBox="0 0 204 46" aria-hidden="true">${s}</svg>`,n+'% '+t)},
+ /* seats in a half circle: over or under half are filled */
+ seats:n=>{let p=[];[34,48,62,76,90].forEach((R,j)=>{const m=8+j*3;for(let i=0;i<m;i++){const a=Math.PI*(1-i/(m-1));p.push([a,100+R*Math.cos(a),98-R*Math.sin(a)])}});p.sort((a,b)=>b[0]-a[0]);
+  const s=p.map((q,i)=>`<circle cx="${q[1].toFixed(1)}" cy="${q[2].toFixed(1)}" r="4.6" fill="${i<p.length*n/100?'#d6249f':'#aab4c0'}"/>`).join('');return drawn(`<svg viewBox="0 0 200 106" aria-hidden="true">${s}<path d="M100 2V100" stroke="currentColor" stroke-dasharray="4 4"/></svg>`,n>50?'Majority: the pink party has passed the halfway line.':'Minority: the pink party has not reached the halfway line.')},
+ /* an example month that starts on a Thursday; weeks start on Monday */
+ cal:a=>{const[w,m]=a.split(':'),off=3,n=31,mon=[];for(let d=1;d<=n;d++)if((d+off-1)%7==0)mon.push(d);const on=w=='before25'?mon.filter(d=>d<25).pop():mon[w-1],d=el('div',null,'dwg'),g=el('div',null,'cal');
+  for(const x of'MTWTFSS')g.append(el('b',x));for(let i=0;i<off;i++)g.append(el('span'));for(let i=1;i<=n;i++)g.append(el('span',i,i==on?'on':''));d.append(g,el('p',(w=='before25'?'The Monday before the 25th':['','First','Second','Third'][w]+' Monday')+' of '+m+' (example month)'));return d},
+ ballot:()=>drawn('<svg viewBox="0 0 240 130" aria-hidden="true"><rect x="2" y="2" width="236" height="126" rx="6" fill="#16202f"/>'+['Candidate A','Candidate B','Candidate C'].map((t,i)=>`<text x="16" y="${33+i*38}" fill="#fff" font-size="16" font-family="sans-serif">${t}</text><circle cx="206" cy="${27+i*38}" r="14" fill="#fff"/>`).join('')+'<path d="M198 57l16 16M214 57l-16 16" stroke="#d6249f" stroke-width="4" stroke-linecap="round"/></svg>','One X, in the circle.'),
+ ensign:()=>{const u='data:image/svg+xml,'+encodeURIComponent(ICONS['1f1ec-1f1e7'].replace('viewBox="0 0 36 36"','viewBox="0 5 36 26" preserveAspectRatio="none"'));return drawn(`<svg viewBox="0 0 240 120" aria-hidden="true"><rect width="240" height="120" fill="#c8102e"/><image href="${u}" width="120" height="60" preserveAspectRatio="none"/><path d="M160 38h40v26q0 18-20 26q-20-8-20-26z" fill="#fff" stroke="#e0b030" stroke-width="3"/><image href="data:image/svg+xml,${encodeURIComponent(ICONS['1f341'])}" x="168" y="48" width="24" height="24"/></svg>`,'Red flag, Union Jack in the corner, Canada\'s shield on the right (simplified drawing).')}};
+const visuals=(q,F)=>{const k=DT[q.k]&&!VIS[q.k]?DT[q.k][3].find(x=>VIS[x]):q.k;for(const[t,a]of VIS[k]||[])F.append(DRAW[t](a));
+ const p=q.im.startsWith('map:')?q.im.slice(4):/^f[A-Z]/.test(q.im)&&!q.fl?q.im.slice(1):'';if(p){if(q.im.startsWith('map:'))F.append(DRAW.flags(p));F.append(el('p','Flag: '+FLAGS[p],'pg'))}};
 /* the trick for a date, with a dot on a small timeline */
 const dateBox=d=>{const b=el('div',null,'date'),t=el('div',null,'tl'),at=y=>Math.max(0,Math.min(100,(y-1590)/430*100));b.append(el('strong',d[0]),el('em',d[1]),el('p',d[2]));t.setAttribute('aria-hidden','true');
  for(const y of[1608,1759,1867,1982]){const s=el('span',y);s.style.left=at(y)+'%';t.append(s)}const i=el('i');i.style.left=at(d[0])+'%';t.append(i);b.append(t);return b};
@@ -151,7 +178,7 @@ function answer(o){if(answered)return;answered=true;const z=S.quiz,q=cur,ok=o==q
  if(!ok){const p=el('p');p.append('The answer is ',el('strong',q.a+(/[.!?]$/.test(q.a)?'':'.')));F.append(p)}
  if(q.h)F.append(el('p',q.h));
  if(q.pre&&q.im.startsWith('map:'))$('qp').replaceChildren(pic(q,true));
- const D=DT[q.k];if(D)F.append(dateBox(D));
+ visuals(q,F);const D=DT[q.k];if(D)F.append(dateBox(D));
  if(q.now){const p=el('p',null,'now');p.append(el('strong','Today: '),q.now);F.append(p)}
  if(q.im&&!q.pre)F.append(pic(q,true));if(q.p)F.append(el('p','Study guide, page '+q.p,'pg'));F.hidden=false;
  $('pb').style.width=z.i/z.q.length*100+'%';$('foot').hidden=false;$('next').hidden=false;$('next').textContent=z.i>=z.q.length?'See your score':'Next question';
