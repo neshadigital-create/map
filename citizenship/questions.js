@@ -35,9 +35,9 @@ const TOPICS = [
 10|What are the three main groups of Aboriginal peoples?|First Nations, Métis and Inuit|Cree, Haida and Dene|Inuit, Acadian and Métis|Iroquois, Huron and Sioux|First Nations about 65%, Métis 30%, Inuit 4%.
 10|Which phrase from the 1867 British North America Act sums up Canada's institutions?|Peace, Order and Good Government|Life, Liberty and Happiness|Liberty, Equality, Fraternity|From Sea to Sea to Sea|Peace, Order, Good Government: "POGG".
 10|Which king first guaranteed territorial rights, in the Royal Proclamation of 1763?|King George III|King Charles II|King Francis I|King George V|1763, George III: the basis for negotiating treaties.
-10|What was the purpose of residential schools?|To educate and assimilate Aboriginal children|To teach new immigrants English or French|To train soldiers for the First World War|To protect Aboriginal languages|From the 1800s until the 1980s. Poorly funded, inflicted hardship, some students were physically abused.
+10|What was the purpose of residential schools?|To educate and assimilate Aboriginal children|To teach new immigrants English or French|To train soldiers for the First World War|To protect Aboriginal languages|From the 1800s until the 1980s, says the guide. Poorly funded, inflicted hardship, some students were physically abused.||The guide says these schools ran until the 1980s. The last federally funded one, Kivalliq Hall, closed in 1997.
 10|In which year did Ottawa formally apologize to former residential school students?|2008|1988|1967|1999|2008: residential schools. 1988: Japanese Canadians. 2006: Chinese Head Tax.
-10|About how many First Nations people live on reserve land?|About half|About one in ten|Nearly all|None since the 1970s|Half on reserves in about 600 communities, half off-reserve, mainly in cities.
+10|About how many First Nations people live on reserve land?|About half|About one in ten|Nearly all|None since the 1970s|Half on reserves in about 600 communities, half off-reserve, mainly in cities.||This is the guide's figure. It comes from older data.
 10|From where are the ancestors of Aboriginal peoples believed to have migrated?|Asia|Europe|Africa|South America|Many thousands of years ago.
 11|What does the word "Inuit" mean?|The people|Our land|The village|The hunters|Inuit = "the people". Nunavut = "our land". Both Inuktitut.
 11|Who are the Métis?|A distinct people of mixed Aboriginal and European ancestry|The descendants of French colonists in the Maritimes|The people who live across the Arctic|Loyalists who came from the United States|Most live in the Prairie provinces.
@@ -51,8 +51,8 @@ const TOPICS = [
 11|In the guide, about how many Canadians speak English as their first language?|18 million|7 million|34 million|1 million|18 million Anglophones, 7 million Francophones.
 11|What is a Francophone?|A person who speaks French as a first language|A person who was born in France or Belgium|Anyone who lives in the province of Quebec|A person who speaks both official languages|Anglophone = English first. Francophone = French first.
 12|Since the 1970s, most immigrants to Canada have come from where?|Asian countries|The United States|Western Europe|Latin America|Before that, mostly Europe.
-13|What is the largest religious affiliation in Canada?|Catholic|Anglican|Muslim|Hindu|Catholic first, then various Protestant churches.
-13|After English, what is the second most-spoken language at home in Vancouver and Toronto?|Chinese languages|French|South Asian languages|Italian|13% in Vancouver, 7% in Toronto.
+13|What is the largest religious affiliation in Canada?|Catholic|Anglican|Muslim|Hindu|Catholic first, then various Protestant churches.||Still true for a single church: 29.9% were Catholic in the 2021 census. But 34.6% said they had no religion.
+13|After English, what is the second most-spoken language at home in Vancouver and Toronto?|Chinese languages|French|South Asian languages|Italian|In the guide: 13% in Vancouver, 7% in Toronto.||Still true: in the 2021 census, Mandarin was the top non-official home language in both cities, and Cantonese was also high in Toronto.
 13|Gay and lesbian Canadians have access to civil marriage.|T|They have the full protection of the law and equal treatment under it.
 12|The majority of Canadians were born outside Canada.|F|Most were born in Canada, and that has been true since the 1800s, even though it is called a land of immigrants.
 10|Canada is the only constitutional monarchy in North America.|T|Others in the world include Denmark, Norway, Japan and Spain, but Canada is the only one in North America.
@@ -73,7 +73,7 @@ const TOPICS = [
 15|In 1604, Pierre de Monts and Champlain set up the first European settlement north of Florida. Where did it start?|St. Croix Island, then Port-Royal|Québec City, then Montreal|Halifax, then Port-Royal|Newfoundland, then Labrador|1604 = Acadia. 1608 = Québec City.
 15|What drove the economy of New France?|The fur trade, especially beaver pelts|Gold and silver mining in the mountains|Wheat farming on the western Prairies|Shipbuilding for the king of Spain|Europe wanted beaver pelts.|beaver
 15|Which peoples did Champlain ally the colony with?|Algonquin, Montagnais and Huron|Iroquois, Sioux and Cree|Haida, Dene and Inuit|Mohawk, Shawnee and Métis|They were historic enemies of the Iroquois. France and the Iroquois made peace in 1701.
-15|In 1670, which company got exclusive trading rights over the land draining into Hudson Bay?|The Hudson's Bay Company|The Canadian Pacific Railway|The North West Mounted Police|The Bank of Canada|Granted by King Charles II of England.|beaver
+15|In 1670, which company got exclusive trading rights over the land draining into Hudson Bay?|The Hudson's Bay Company|The Canadian Pacific Railway|The North West Mounted Police|The Bank of Canada|Granted by King Charles II of England.|beaver|The Hudson's Bay Company closed its last stores on June 1, 2025, after 355 years.
 15|Who were the voyageurs and coureurs des bois?|Fur traders who travelled by canoe|Soldiers who guarded Québec City|Loyalists who fled the United States|Priests who built the first schools|They were based in Montreal and formed strong alliances with First Nations.
 15|Which 1759 battle marked the end of France's empire in America?|The Battle of the Plains of Abraham|The Battle of Queenston Heights|The Battle of Châteauguay|The Battle of Beaver Dams|At Québec City. Both commanders, Wolfe (British) and Montcalm (French), were killed.
 15|Who commanded the British army at the Plains of Abraham?|Brigadier James Wolfe|The Marquis de Montcalm|Sir Isaac Brock|Sir Guy Carleton|Wolfe = British. Montcalm = French.
@@ -85,7 +85,7 @@ const TOPICS = [
 16|What did the Constitutional Act of 1791 do?|Divided Quebec into Upper Canada and Lower Canada|Joined Upper and Lower Canada into one province|Created the Dominion of Canada|Gave women the right to vote|Upper = later Ontario, English and Protestant. Lower = later Quebec, French and Catholic.
 16|What was Upper Canada later called?|Ontario|Quebec|Manitoba|Nova Scotia|"Upper" means up the river, not north.|map:ON
 16|Who founded York (now Toronto) and moved Upper Canada toward abolishing slavery in 1793?|John Graves Simcoe|Sir Guy Carleton|Lord Durham|Sir John A. Macdonald|Upper Canada's first Lieutenant Governor. First province in the Empire to move toward abolition.|simcoe
-16|In which year was slavery abolished throughout the British Empire?|1833|1793|1807|1867|1793 Upper Canada starts, 1807 buying and selling banned, 1833 abolished.
+16|In which year was slavery abolished throughout the British Empire?|1833|1793|1807|1867|1793 Upper Canada starts, 1807 buying and selling banned, 1833 abolished by law (in force from 1834).
 16|What was the Underground Railroad?|A network that helped slaves escape to Canada|The first railway built under the city of Toronto|A tunnel used by soldiers in the War of 1812|A secret route for smuggling furs|A Christian anti-slavery network. Escaping slaves followed the North Star.
 16|Who became the first woman publisher in Canada, in 1853?|Mary Ann Shadd Cary|Laura Secord|Agnes Macphail|Emily Stowe|She helped found and edit The Provincial Freeman, an anti-slavery weekly.|shadd
 16|What was Canada's economy mainly based on for centuries?|Farming and exporting fur, fish and timber|Building ships, cars and later aircraft|Banking, insurance and other services|Selling oil and natural gas to Europe|Natural resources, moved by roads, lakes, rivers and canals.
@@ -128,7 +128,7 @@ const TOPICS = [
 20|When was the last spike of the Canadian Pacific Railway driven?|November 7, 1885|July 1, 1867|November 11, 1918|April 9, 1873|By Donald Smith (Lord Strathcona).|train
 20|What did the Canadian Pacific Railway symbolize?|Unity|War|Wealth|Speed|"Ribbons of steel" fulfilled a national dream.|train
 20|What was the Head Tax?|A race-based entry fee charged to Chinese immigrants|A tax on every beaver pelt that was sold to Europe|A fee Loyalist families paid to receive farmland|A tax to help pay for the First World War|Ottawa apologized in 2006.|camp
-20|Who was the first French-Canadian prime minister since Confederation?|Sir Wilfrid Laurier|Sir George-Étienne Cartier|Sir Louis-Hippolyte La Fontaine|Sir Robert Borden|He encouraged immigration to the West and is on the $5 bill. His day is November 20.
+20|Who was the first French-Canadian prime minister since Confederation?|Sir Wilfrid Laurier|Sir George-Étienne Cartier|Sir Louis-Hippolyte La Fontaine|Sir Robert Borden|He encouraged immigration to the West and is on the $5 bill. His day is November 20.||Laurier is still on the $5 bill. Terry Fox will replace him on the next one, which has no release date yet.
 20|Which groups settled the West in large numbers before 1914?|Ukrainians and Poles|Vietnamese and Hungarians|Acadians and Loyalists|Portuguese and Greeks|170,000 Ukrainians and 115,000 Poles.
 `],
 ["wars","The world wars and between",`
@@ -173,7 +173,7 @@ const TOPICS = [
 24|What did Canada help found in 1970?|La Francophonie|The United Nations|The Commonwealth|The World Trade Organization|An association of French-speaking countries.
 24|What happened in the 1980 and 1995 referendums in Quebec?|Sovereignty was defeated both times|Sovereignty won both times|Sovereignty won only in 1995|The votes were cancelled|Two votes, two defeats. Quebec's autonomy remains a lively topic.|fQC
 24|The Constitution was amended in 1982 with the agreement of Quebec.|F|It was amended WITHOUT Quebec's agreement.
-25|When were Aboriginal people granted the vote?|1960|1918|1948|1982|1948 Japanese Canadians, 1960 Aboriginal people.
+25|When were Aboriginal people granted the vote?|1960|1918|1948|1982|In 1960 First Nations people could at last vote federally without giving up their status. 1948: Japanese Canadians.
 25|Which group of Asian Canadians was the last to gain the vote, in 1948?|Japanese Canadians|Chinese Canadians|Vietnamese Canadians|Korean Canadians|Most Canadians of Asian descent had been denied the vote.
 25|Which refugees did Canada welcome in large numbers in 1956?|Hungarians|Vietnamese|Poles|Ukrainians|37,000 escaped Soviet tyranny in Hungary.
 25|From which war did over 50,000 refugees come to Canada after 1975?|The Vietnam War|The Korean War|The Cold War|The Boer War|After the Communist victory of 1975.
@@ -211,7 +211,7 @@ const TOPICS = [
 29|What is the last step for a bill to become law?|Royal assent|Third reading|The committee stage|First reading|Step 7 of 7, granted by the Governor General for the Sovereign.
 29|Who is Canada's Head of State?|The Sovereign (King or Queen)|The Prime Minister|The Governor General|The Chief Justice|State = Sovereign, both start with S.||The guide names Queen Elizabeth II. Since September 2022 it is King Charles III.
 29|Who is Canada's Head of Government?|The Prime Minister|The Sovereign|The Governor General|The Speaker|The Prime Minister actually directs the governing of the country.
-29|Who represents the Sovereign in Canada?|The Governor General|The Prime Minister|The Speaker of the House|The Chief Justice|Appointed on the Prime Minister's advice, usually for five years.||The guide shows David Johnston. Louise Arbour has been Governor General since June 2026.
+29|Who represents the Sovereign in Canada?|The Governor General|The Prime Minister|The Speaker of the House|The Chief Justice|Appointed on the Prime Minister's advice, usually for five years.||The guide shows David Johnston. Louise Arbour became the 31st Governor General on June 8, 2026.
 29|Who represents the Sovereign in each province?|The Lieutenant Governor|The Premier|The Commissioner|The Mayor|Governor General = Canada. Lieutenant Governor = province.
 29|Who represents the federal government in the three territories?|The Commissioner|The Lieutenant Governor|The Premier|The Governor General|Commissioner = territories only, a ceremonial role.
 29|Whose provincial role is similar to the Prime Minister's?|The Premier|The Lieutenant Governor|The Commissioner|The Mayor|Premier : province = Prime Minister : Canada.
@@ -242,7 +242,7 @@ const TOPICS = [
 30|You can still be added to the voters' list on election day.|T|At any time, including election day.
 31|Do you have to tell anyone how you voted?|No, the ballot is secret|Yes, your employer if asked|Yes, your union representative|Yes, the police|Secret ballot. Not family, not your boss, not your union.
 31|After an election, who is normally invited to form the government?|The leader of the party with the most seats|The leader who won the most debates|The oldest member of Parliament|The Speaker of the Senate|Invited by the Governor General, then becomes Prime Minister.
-31|What is a majority government?|The party in power holds at least half of the seats|The party in power holds every seat|The party in power holds less than half the seats|Two parties share power equally|At least half = majority. Less than half = minority.
+31|What is a majority government?|The party in power holds at least half of the seats|The party in power holds every seat|The party in power holds less than half the seats|Two parties share power equally|At least half is the guide's wording. In practice a majority means more than half of the seats.
 31|What is a minority government?|The party in power holds less than half of the seats|The party in power has lost the election|A government of the smallest provinces|A government chosen by the Senate|It needs support from other parties.
 31|What usually happens if a majority of MPs vote against the budget?|The government is defeated and an election is called|The Senate writes a new budget and MPs vote again|The Prime Minister resigns and becomes a senator|The provinces take over federal spending|The budget is a matter of confidence.
 31|What is the role of the opposition parties?|To peacefully oppose or try to improve government proposals|To run the federal courts and choose the judges who sit there|To appoint the Governor General and the senators|To count the ballots after an election|The largest is the Official Opposition.
@@ -264,7 +264,7 @@ const TOPICS = [
 37|What is the highest court in Canada?|The Supreme Court of Canada|The Federal Court of Canada|The Court of King's Bench|The provincial court|Supreme = the top.
 37|What does the Federal Court of Canada deal with?|Matters concerning the federal government|Traffic tickets and other lesser offences|Divorce and other family disputes|Small sums of money|Federal Court = federal matters.
 37|Which court handles civil cases involving small sums of money?|Small claims court|Traffic court|Appeal court|Family court|Small claims = small sums.
-37|Which two provinces have their own provincial police forces, according to the guide?|Ontario and Quebec|Alberta and Manitoba|Nova Scotia and Ontario|Quebec and British Columbia|Everywhere else the RCMP serves as provincial police.|police
+37|Which two provinces have their own provincial police forces, according to the guide?|Ontario and Quebec|Alberta and Manitoba|Nova Scotia and Ontario|Quebec and British Columbia|Everywhere else the RCMP serves as provincial police.|police|Newfoundland and Labrador also has the Royal Newfoundland Constabulary, and Alberta is setting up its own service. The guide's answer is still Ontario and Quebec.
 37|What does the RCMP do?|Enforces federal laws throughout Canada|Defends Canada's interests overseas|Runs the federal courts and prisons|Appoints judges|Royal Canadian Mounted Police.|rcmp
 37|You can question the police about their service or conduct.|T|Almost all forces have a process for concerns.|police
 37|What can you do if you cannot pay for a lawyer?|Use legal aid, free or at low cost|Ask the judge to be your lawyer|Wait until you have saved enough|Ask the police to defend you|Available in most communities.
@@ -283,12 +283,12 @@ const TOPICS = [
 38|Which countries' symbols appear in Canada's coat of arms?|England, France, Scotland and Ireland|England, France, Spain and Portugal|Canada, the U.S.A., Britain and France|Wales, Scotland, England and Germany|Plus red maple leaves.
 38|What are the Snowbirds?|An air demonstration squadron|A hockey team|Nurses of the First World War|A flock on the Arctic coast|431 Air Demonstration Squadron.|?snow
 39|What does the Peace Tower commemorate?|The First World War|Confederation|The Charter of Rights|The War of 1812|Completed in 1927. It holds the Books of Remembrance.|?peace
-39|Which is the only part of the original Parliament Buildings still standing?|The Library|The Peace Tower|The Senate chamber|The Centre Block|The Centre Block burned in 1916 and was rebuilt in 1922.|parl
+39|Which part of the original Centre Block of Parliament survived the fire of 1916?|The Library|The Peace Tower|The Senate chamber|The Centre Block|Iron doors saved the Library. The Centre Block was rebuilt by 1922. The East and West Blocks next door were not destroyed.|parl
 39|What is Canada's national winter sport?|Ice hockey|Curling|Lacrosse|Skiing|Winter: hockey. Summer: lacrosse.|habs
 39|What is Canada's official summer sport?|Lacrosse|Baseball|Soccer|Canadian football|First played by Aboriginals.
 39|Which sport has the most registered players in Canada, according to the guide?|Soccer|Ice hockey|Lacrosse|Curling|Hockey is the most WATCHED, soccer has the most registered PLAYERS.
 39|Who donated the Stanley Cup in 1892?|Lord Stanley, the Governor General|Stanley Park, Vancouver|King George V|Lord Grey, the Governor General|Stanley 1892: hockey. Grey 1909: football.|habs
-39|What is the Clarkson Cup awarded for?|Women's hockey|Men's curling|Canadian football|Lacrosse|Set up in 2005 by Adrienne Clarkson, 26th Governor General.
+39|What is the Clarkson Cup awarded for?|Women's hockey|Men's curling|Canadian football|Lacrosse|Set up in 2005 by Adrienne Clarkson, 26th Governor General.||The league that played for it closed in 2019. The top professional women's trophy today is the Walter Cup.
 39|The beaver was first adopted as a symbol by which company?|The Hudson's Bay Company|The Canadian Pacific Railway|The Bank of Canada|Bombardier|It is on the five-cent coin too.|?beaver
 39|On which coin is the beaver?|The five-cent coin|The one-dollar coin|The ten-cent coin|The twenty-five-cent coin|Nickel = beaver.|beaver
 40|What is the name of the national anthem?|O Canada|God Save the King|The Maple Leaf Forever|In Flanders Fields|Proclaimed in 1980, first sung in Québec City in 1880.
@@ -309,9 +309,9 @@ const TOPICS = [
 42|In which type of industry do more than 75% of working Canadians have jobs?|Service|Manufacturing|Natural resources|Agriculture|Health, education, banking, retail, tourism, government.|toronto
 42|Which of these is a natural resources industry?|Forestry|Banking|Tourism|Car making|Forestry, fishing, agriculture, mining, energy.|lumber
 42|Which of these is a manufactured product?|Automobiles|Wheat|Health care|Timber|Also paper, aerospace technology, machinery, food, clothing.|cars
-42|Who is Canada's largest international trading partner?|The United States|The United Kingdom|China|Mexico|Over three-quarters of exports go there, says the guide.|arch
-42|In which year did Canada enact free trade with the United States?|1988|1967|1994|2008|1988 with the U.S.A., 1994 with Mexico too.
-42|Which country became a partner in NAFTA in 1994?|Mexico|Brazil|Cuba|Japan|Canada + U.S.A. + Mexico.||NAFTA was replaced in 2020 by the CUSMA agreement between the same three countries.
+42|Who is Canada's largest international trading partner?|The United States|The United Kingdom|China|Mexico|Over three-quarters of exports go there, says the guide.|arch|Still the United States, but the share has dropped: about 67% of goods exports in October 2026.
+42|In which year did Canada enact free trade with the United States?|1988|1967|1994|2008|1988 with the U.S.A., 1994 with Mexico too.||The deal was signed in 1988 and took effect on January 1, 1989. For the test, remember 1988.
+42|Which country became a partner in NAFTA in 1994?|Mexico|Brazil|Cuba|Japan|Canada + U.S.A. + Mexico.||CUSMA replaced NAFTA in 2020, with the same three countries. It is still in force and is now reviewed every year.
 42|According to the guide, Canada belongs to which group of leading industrialized countries?|The G8|The G20|The OPEC group|The Group of Seven painters|U.S.A., Germany, U.K., Italy, France, Japan, Russia and Canada.||Russia is no longer a member, so it is now called the G7.
 43|What is the Canada-U.S.A. border traditionally known as?|The world's longest undefended border|The world's oldest continuous border|The Peace Line of North America|The iron border|Millions cross it every year in safety.|arch
 43|What does the Peace Arch at Blaine, Washington symbolize?|Close ties between Canada and the United States|The end of the First World War|The joining of British Columbia to Canada|The victory of 1812|Inscribed "children of a common mother".|arch
@@ -372,7 +372,7 @@ const TOPICS = [
 49|What was Alberta named after?|Princess Louise Caroline Alberta|Prince Albert, husband of Queen Victoria|Lake Louise in the Rocky Mountains|Albert the explorer|Fourth daughter of Queen Victoria. Lake Louise is named after her too.
 49|What are the Badlands of Alberta known for?|Prehistoric fossils and dinosaur finds|Gold mines from the 1890s rush|Vineyards and fruit orchards|Totem poles|Some of the world's richest fossil deposits.
 49|Which is Canada's largest and busiest port?|Vancouver|Halifax|Montreal|Saint John|Our gateway to the Asia-Pacific.|port
-49|About half of all goods produced in British Columbia are what?|Forestry products|Fish products|Fruit and wine|Minerals|Lumber, newsprint, pulp and paper.|lumber
+49|About half of all goods produced in British Columbia are what?|Forestry products|Fish products|Fruit and wine|Minerals|Lumber, newsprint, pulp and paper.|lumber|This is an old figure from the guide. Learn it for the test, but do not rely on it as today's number.
 49|Which province has the most extensive park system?|British Columbia|Alberta|Ontario|Quebec|About 600 provincial parks.|map:BC
 50|Why is the North called the "Land of the Midnight Sun"?|In summer, daylight can last up to 24 hours|In winter, the sun never sets for three months|The northern lights shine all night|The sun rises at midnight all year|In winter it is the reverse: darkness for three months.|lights
 50|What is the tundra?|The vast rocky Arctic plain without trees|A thick forest in British Columbia|A type of Prairie farmland|A frozen lake in Ontario|Permanently frozen soil.
@@ -387,3 +387,87 @@ const TOPICS = [
 45|Which are Canada's three northern territories?|Yukon, Northwest Territories and Nunavut|Yukon, Labrador and Nunavut|Northwest Territories, Manitoba and Yukon|Alaska, Yukon and Nunavut|West to east: Yukon, Northwest Territories, Nunavut.
 48|What are the Prairie provinces known for?|Energy resources and fertile farmland|The world's highest tides|Forestry and ocean ports|Cars and heavy manufacturing|Dry, with cold winters and hot summers.|wheat
 `]];
+/* Dates: [year, what happened, memory trick, questions that show it]. Also used for the dates practice, so keep the order and add at the end. */
+const DATES = [
+[1215, "Magna Carta is signed", "Think lunch break, 12:15. The barons make the king sign before he eats.", ["rights1", "rights23"]],
+[1497, "John Cabot maps the East Coast", "Columbus sailed in 1492. Add 5 years: Cabot, 1497.", ["early8"]],
+[1534, "Jacques Cartier's first voyage", "It ends in 3, 4: Cartier made 3 voyages, starting in '34.", ["early9"]],
+[1604, "The French settle in Acadia", "04, then 08. Acadia first, Québec City four years later.", ["who15", "early12"]],
+[1608, "Champlain builds a fortress at Québec City", "Picture the 8 as two round towers, one on top of the other: Champlain's fortress.", ["early11"]],
+[1670, "The Hudson's Bay Company gets its charter", "Say it out loud: sixteen-seventy, furs a-plenty.", ["early15"]],
+[1701, "France and the Iroquois make peace", "New century, new start: 1701.", ["early14"]],
+[1755, "The Great Upheaval of the Acadians begins", "55 is two fives: two open hands waving goodbye.", ["who16"]],
+[1758, "Halifax elects the first representative assembly", "Rhyme: in '58, Halifax could not wait.", ["early23"]],
+[1759, "Battle of the Plains of Abraham", "Rhyme: '59, the end of the French line.", ["early17", "early18"]],
+[1763, "The Royal Proclamation of King George III", "George the 3rd, in '63.", ["who4"]],
+[1774, "The Quebec Act", "Two years before the American Revolution of 1776. Britain keeps Quebec happy just in time.", ["early19"]],
+[1791, "Quebec is divided into Upper and Lower Canada", "Look at the digits: 9 is tall, 1 is thin. One became two different parts.", ["early24"]],
+[1792, "Black Nova Scotians found Freetown", "Rhyme: '92, a free town that was new.", ["early22"]],
+[1793, "Upper Canada moves to end slavery", "Rhyme: Simcoe in '93 starts to set people free.", ["early26"]],
+[1812, "The United States invades Canada", "The war is named after its date. Free point!", ["early31", "early32", "early33"]],
+[1813, "Laura Secord walks 30 km to warn the British", "SECORD sounds like SECOND: the second year of the War of 1812.", ["early35", "early34"]],
+[1814, "The British burn the White House", "York burns in '13, Washington in '14. Payback takes one year.", ["early37"]],
+[1833, "Slavery is abolished in the British Empire", "Rhyme: '33, by law set free.", ["early27"]],
+[1837, "Rebellions in Upper and Lower Canada", "Exactly 30 years before Confederation: 37, then 67.", ["conf1"]],
+[1847, "Nova Scotia is first with responsible government", "20 years before Confederation: 47, then 67.", ["conf4"]],
+[1849, "La Fontaine leads a responsible government", "Rhyme: '49, La Fontaine is next in line.", ["conf5", "conf6"]],
+[1853, "Mary Ann Shadd Cary becomes a publisher", "5 + 3 = 8, like the 8 in 18. Her numbers add up.", ["early29"]],
+[1857, "Queen Victoria chooses Ottawa as capital", "10 years before Confederation: pick the capital first, then build the country.", ["reg2", "early38"]],
+[1864, "Tilley suggests the name Dominion of Canada", "Like parents choosing a name early: 3 years before the birth in '67.", ["conf11"]],
+[1867, "Confederation", "Count up: 6, 7. This is your anchor date. Learn it, then hang the others on it.", ["who3", "conf7", "conf8", "conf9", "conf12"]],
+[1869, "Louis Riel leads the Red River uprising", "Two years after Confederation: 67, 69.", ["conf22"]],
+[1870, "Manitoba joins Canada", "Riel resists in '69, Manitoba joins in '70.", ["conf16", "conf23"]],
+[1871, "British Columbia joins Canada", "70, 71: next year, next ocean.", ["conf17", "conf26"]],
+[1873, "Prince Edward Island joins Canada", "70, 71, then a gap, 73. The island hosted the first meeting but came late to the party.", ["conf18"]],
+[1873, "The North West Mounted Police is created", "Same year as P.E.I.: the Island and the Mounties, '73.", ["conf25"]],
+[1885, "The last spike of the Canadian Pacific Railway", "Rhyme: eighteen eighty-five, the trains arrive.", ["conf27"]],
+[1891, "James Naismith invents basketball", "9 + 1 = 10, and the hoop is 10 feet high.", ["modern18"]],
+[1892, "Lord Stanley donates the Stanley Cup", "Back to back: basketball '91, Stanley Cup '92.", ["sym16"]],
+[1899, "Canadians volunteer for the Boer War", "A war across the century: 99 to 02.", ["wars1"]],
+[1905, "Alberta and Saskatchewan become provinces", "High five! Two neighbours slap hands in '05.", ["conf19"]],
+[1909, "Lord Grey donates the Grey Cup", "Rhyme: nineteen-oh-nine, the scrimmage line.", ["modern24"]],
+[1915, "John McCrae writes In Flanders Fields", "The war starts in '14. The poem comes the year after.", ["wars16"]],
+[1916, "Manitoba women win the vote", "Sweet sixteen: Manitoba is first.", ["wars8"]],
+[1916, "Fire destroys the Centre Block of Parliament", "1 and 6: one library saved in '16.", ["sym12"]],
+[1917, "Canadians capture Vimy Ridge (April 9)", "Look at the 7: a flat top and a steep slope, like a ridge.", ["wars3", "wars4"]],
+[1917, "Nurses at the front can vote federally", "One step a year: 16 Manitoba, 17 nurses, 18 most women.", ["wars9"]],
+[1918, "Most women can vote federally", "One step a year: 16 Manitoba, 17 nurses, 18 most women.", ["wars10"]],
+[1918, "The First World War ends (November 11)", "11th hour, 11th day, 11th month: six ones in a row. Then '18.", ["wars6", "wars5", "wars14"]],
+[1920, "The Group of Seven is founded", "Painters need 20/20 vision.", ["modern15"]],
+[1921, "Agnes Macphail is the first woman MP", "21, the age women voted at: the vote in '18, a seat in '21.", ["wars11"]],
+[1921, "Red and white become the national colours", "At 21 you grow up. Canada picks its own colours.", ["sym4"]],
+[1927, "The Peace Tower is completed", "Canada turns 60: 1867 + 60.", ["sym11"]],
+[1929, "The stock market crashes", "Rhyme: '29, the end of the good time.", ["wars18"]],
+[1934, "The Bank of Canada is created", "Crash in '29, and it takes 5 years to fix the money.", ["wars19"]],
+[1939, "The Second World War begins", "The last year of the thirties is the last year of peace.", ["wars20"]],
+[1940, "Quebec women win the provincial vote", "Manitoba '16, Quebec '40: 24 years later, like the 24 hours in a day.", ["wars12"]],
+[1941, "Canadians defend Hong Kong", "41, 42: two losses. 44, 45: two wins.", ["wars23"]],
+[1942, "The raid on Dieppe fails", "2 years too early: D-Day works in '44.", ["wars24"]],
+[1944, "D-Day, Juno Beach (June 6)", "Doubles: 6/6/44.", ["wars21"]],
+[1945, "The war in Europe ends (May 8)", "Land in '44, win in '45.", ["wars29", "wars22"]],
+[1947, "Oil is found in Alberta", "Rhyme: forty-seven, oil heaven.", ["modern1"]],
+[1948, "Japanese Canadians win the vote", "Vote in '48, apology in '88: 40 years apart.", ["modern12"]],
+[1949, "Newfoundland and Labrador joins Canada", "Rhyme: '49, last in line.", ["conf20"]],
+[1950, "The Korean War begins", "Halfway through the century: Korea, 50 to 53.", ["modern4"]],
+[1956, "Hungarian refugees come to Canada", "Hungary has 7 letters. Count 5, 6, 7: 56 leads you to Hungary.", ["modern13"]],
+[1960, "Aboriginal people can vote federally", "The sixties open the door in their very first year.", ["modern11"]],
+[1965, "The maple leaf flag is raised", "Get the flag ready 2 years before the big birthday of '67.", ["sym2", "sym5"]],
+[1967, "The Order of Canada begins", "Canada blows out 100 candles: 1867 + 100.", ["sym23"]],
+[1969, "The Official Languages Act", "Turn a 6 around and you get a 9: two languages, equal shape.", ["modern7"]],
+[1970, "Canada helps found La Francophonie", "French at home in '69, French around the world in '70.", ["modern8"]],
+[1972, "Paul Henderson's Summit Series goal", "Rhyme: seventy-two, the puck went through.", ["modern21"]],
+[1980, "O Canada becomes the national anthem", "First sung in 1880. Officially 100 years later.", ["sym20", "sym21"]],
+[1980, "Terry Fox starts the Marathon of Hope", "The same summer O Canada became official. Imagine him running to it.", ["modern19"]],
+[1980, "Quebec's first sovereignty referendum", "80 and 95: 15 years apart, the same answer. No.", ["modern9"]],
+[1982, "The Charter of Rights and Freedoms", "Rhyme: '82, rights for me and you.", ["rights3", "modern10"]],
+[1982, "Dominion Day becomes Canada Day", "New Charter, new name for the party, same year.", ["conf10"]],
+[1985, "Rick Hansen begins his world tour", "1885: train wheels cross Canada. 1985: his wheels circle the world.", ["modern20"]],
+[1988, "Free trade with the United States", "88: two identical neighbours, side by side.", ["econ6"]],
+[1988, "Apology to Japanese Canadians", "Vote in '48, apology in '88: 40 years apart.", ["wars28"]],
+[1994, "NAFTA adds Mexico", "88 for two countries. Add 6 years for the third: 94.", ["econ7"]],
+[1996, "Donovan Bailey wins double Olympic gold", "Look at 9 and 6: two medals hanging on ribbons.", ["modern23"]],
+[1999, "Nunavut is created", "The newest territory arrives just before the new millennium.", ["conf21"]],
+[2006, "Apology for the Chinese Head Tax", "Three apologies in order: 88 Japanese Canadians, 06 Head Tax, 08 residential schools.", ["conf29"]],
+[2006, "The House recognizes the Quebecois as a nation", "Same year as the Head Tax apology: two big statements in '06.", ["who17"]],
+[2008, "Apology to former residential school students", "Three apologies in order: 88, 06, 08. This one is the last.", ["who6"]]
+];
