@@ -3,6 +3,9 @@ import { useSettings } from '../../db/hooks';
 import { createProgram, DEFAULT_PROGRAM, useActiveSession, useProgram, useWeekTraining } from '../../db/train';
 import { nextDayTemplate, cardioKcal, phaseLabel } from '../../lib/training';
 import { PhotoCard, Thumb } from '../../components/Photo';
+import { RecoveryCard } from '../recovery/RecoveryCard';
+import { RecoveryProgress } from '../recovery/RecoveryProgress';
+import { inRecovery, recoveryUpcoming } from '../../lib/recovery';
 import { dayCoverId } from '../../lib/covers';
 import { dayKey, fmtDuration, fmtShortDate, trainingWeekStart } from '../../lib/dates';
 import { useT } from '../../lib/i18n';
@@ -36,7 +39,18 @@ export function TrainScreen() {
       </header>
 
       {active && <ActiveBanner />}
-      {!prog.phase ? (
+      {recoveryUpcoming(settings.recovery, today) && (
+        <div className="tile px-4 py-3 text-[13px] text-ink-2">
+          {t('Recovery mode starts {d}: the gym pauses and a daily walk check-in takes over.', { d: fmtShortDate(settings.recovery!.start, useUI.getState().lang) })}
+        </div>
+      )}
+      {inRecovery(settings.recovery, today) ? (
+        <>
+          <RecoveryCard recovery={settings.recovery!} today={today} />
+          <RecoveryProgress recovery={settings.recovery!} today={today} />
+          <div className="px-1 text-[12px] leading-relaxed text-ink-3">{t('Your program is paused, not lost. When you are ready, turn off recovery mode in Settings.')}</div>
+        </>
+      ) : !prog.phase ? (
         <SetupCard today={today} />
       ) : (
         <>
@@ -90,7 +104,7 @@ export function TrainScreen() {
         </>
       )}
 
-      <CardioCard />
+      {!inRecovery(settings.recovery, today) && <CardioCard />}
       <HistoryCalendar today={today} />
     </div>
   );

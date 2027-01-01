@@ -196,6 +196,33 @@ export function SettingsSheet() {
         )}
       </Section>
 
+      <Section title={t('Recovery mode')}>
+        <Toggle
+          checked={!!s.recovery?.enabled}
+          onChange={(enabled) => save({ recovery: { start: s.recovery?.start ?? dayKey(new Date(), s.timezone), ...s.recovery, enabled } })}
+          label={t('Gym on hold, daily walk check-in')}
+        />
+        {s.recovery?.enabled && (
+          <div className="grid grid-cols-2 gap-3">
+            <label>
+              <Label className="mb-2">{t('From')}</Label>
+              <input type="date" className="field" value={s.recovery.start} onChange={(e) => e.target.value && save({ recovery: { ...s.recovery!, start: e.target.value } })} />
+            </label>
+            <label>
+              <Label className="mb-2">{t('Until (optional)')}</Label>
+              <input
+                type="date"
+                className="field"
+                value={s.recovery.end ?? ''}
+                min={s.recovery.start}
+                onChange={(e) => save({ recovery: { ...s.recovery!, end: e.target.value || undefined } })}
+              />
+            </label>
+          </div>
+        )}
+        <div className="text-[13px] text-ink-3">{t('Walks you log stay in your history. Turning this off brings your program back.')}</div>
+      </Section>
+
       <Section title={t('Week starts on')}>
         <Segmented<'0' | '1'>
           value={String(s.trainingWeekStartsOn ?? 0) as '0' | '1'}
