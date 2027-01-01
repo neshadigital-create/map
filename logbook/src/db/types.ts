@@ -255,6 +255,13 @@ export interface Cardio {
   at: number;
 }
 
+/** Daily pain level during recovery, 0 (none) to 10 (worst). One per day, walk or not. */
+export interface PainLog {
+  day: string;
+  level: number;
+  at: number;
+}
+
 /* ---------- Progress ---------- */
 
 export interface WeightLog {

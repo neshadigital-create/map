@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../db';
 import type { Recovery } from '../../db/types';
-import { setWalkCheckin } from '../../db/actions';
+import { setPain, setWalkCheckin } from '../../db/actions';
 import { addDays, fmtShortDate } from '../../lib/dates';
 import { recoveryDay } from '../../lib/recovery';
 import { useT } from '../../lib/i18n';
@@ -29,6 +29,7 @@ export function RecoveryCard({ recovery, today }: { recovery: Recovery; today: s
     const rows = (await db.cardio.orderBy('day').reverse().limit(20).toArray()).filter((c) => c.checkin);
     return rows[0]?.minutes;
   }, []);
+  const pain = useLiveQuery(async () => (await db.pain.get(day))?.level ?? null, [day]);
   const [note, setNote] = useState('');
   useEffect(() => setNote(checkin?.note ?? ''), [checkin?.id, checkin?.note]);
 
@@ -82,6 +83,8 @@ export function RecoveryCard({ recovery, today }: { recovery: Recovery; today: s
         </span>
       </button>
 
+      <PainScale day={day} today={today} value={pain ?? null} />
+
       {walked && (
         <div className="anim-rise mt-4 space-y-4">
           <div className="rounded-2xl bg-card p-4">
@@ -111,6 +114,51 @@ export function RecoveryCard({ recovery, today }: { recovery: Recovery; today: s
           />
         </div>
       )}
+    </div>
+  );
+}
+
+/** Colour for a pain level: calm olive when low, warmer orange as it rises. */
+export function painColor(level: number): string {
+  if (level <= 3) return 'var(--color-accent)';
+  if (level <= 6) return 'var(--color-fat)';
+  return 'var(--color-peach-ink)';
+}
+
+/** 0-10 pain scale. Tap the chosen number again to clear it. Logged even without a walk. */
+function PainScale({ day, today, value }: { day: string; today: string; value: number | null }) {
+  const t = useT();
+  return (
+    <div className="mt-4 rounded-2xl bg-card p-4">
+      <div className="mb-3 flex items-baseline justify-between">
+        <span className="text-[15px] font-semibold">{day === today ? t('Pain today') : t('Pain yesterday')}</span>
+        <span className="text-[13px] text-ink-3">{value === null ? t('not logged') : `${value}/10`}</span>
+      </div>
+      <div className="grid grid-cols-11 gap-1" role="radiogroup" aria-label={t('Pain level')}>
+        {Array.from({ length: 11 }, (_, n) => {
+          const on = value === n;
+          return (
+            <button
+              key={n}
+              role="radio"
+              aria-checked={on}
+              aria-label={`${n}/10`}
+              onClick={() => {
+                haptic();
+                setPain(day, on ? null : n);
+              }}
+              className={`tap h-11 rounded-lg text-[14px] font-semibold tabular-nums transition-colors duration-200 ${on ? 'text-white' : 'bg-raised text-ink-2'}`}
+              style={on ? { background: painColor(n) } : undefined}
+            >
+              {n}
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-1.5 flex justify-between text-[11px] text-ink-3">
+        <span>{t('No pain')}</span>
+        <span>{t('Worst')}</span>
+      </div>
     </div>
   );
 }

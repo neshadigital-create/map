@@ -415,6 +415,17 @@ const FR: Record<string, string> = {
   "From": "Du",
   "Until (optional)": "Au (facultatif)",
   "Walks you log stay in your history. Turning this off brings your program back.": "Vos marches restent dans l’historique. Désactiver ce mode fait revenir votre programme.",
+  "Pain today": "Douleur aujourd’hui",
+  "Pain yesterday": "Douleur hier",
+  "not logged": "non saisie",
+  "Pain level": "Niveau de douleur",
+  "No pain": "Aucune",
+  "Worst": "Maximale",
+  "Pain": "Douleur",
+  "latest {n}/10": "dernière {n}/10",
+  "average {n}": "moyenne {n}",
+  "Pain level per day": "Niveau de douleur par jour",
+  "pain {n}": "douleur {n}",
 };
 
 export function translate(lang: 'en' | 'fr', key: string, vars?: Record<string, string | number>): string {

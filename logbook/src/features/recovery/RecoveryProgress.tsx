@@ -8,6 +8,7 @@ import { useSettings } from '../../db/hooks';
 import { useT } from '../../lib/i18n';
 import { useUI } from '../../store/ui';
 import { Card } from '../../components/ui';
+import { painColor } from './RecoveryCard';
 
 /** Walking since the start of recovery: daily bars, a few totals, and week by week. */
 export function RecoveryProgress({ recovery, today }: { recovery: Recovery; today: string }) {
@@ -16,7 +17,8 @@ export function RecoveryProgress({ recovery, today }: { recovery: Recovery; toda
   const dow = useSettings().trainingWeekStartsOn ?? 0;
   const last = recovery.end && recovery.end < today ? recovery.end : today;
   const cardio = useLiveQuery(() => db.cardio.where('day').between(recovery.start, last, true, true).toArray(), [recovery.start, last]) ?? [];
-  const s = useMemo(() => summarizeRecovery(cardio, recovery.start, last, dow), [cardio, recovery.start, last, dow]);
+  const pain = useLiveQuery(() => db.pain.where('day').between(recovery.start, last, true, true).toArray(), [recovery.start, last]) ?? [];
+  const s = useMemo(() => summarizeRecovery(cardio, recovery.start, last, dow, pain), [cardio, pain, recovery.start, last, dow]);
   const shown = s.days.slice(-28);
   const peak = Math.max(20, ...shown.map((d) => d.minutes));
 
@@ -58,6 +60,27 @@ export function RecoveryProgress({ recovery, today }: { recovery: Recovery; toda
               </div>
             ))}
           </div>
+          {s.avgPain !== null && (
+            <>
+              <div className="mt-3 flex items-baseline justify-between">
+                <span className="text-[13px] font-semibold">{t('Pain')}</span>
+                <span className="text-[12px] text-ink-3">
+                  {t('latest {n}/10', { n: s.lastPain ?? 0 })} · {t('average {n}', { n: s.avgPain })}
+                </span>
+              </div>
+              <div className="mt-1.5 flex h-10 items-end gap-[3px]" role="img" aria-label={t('Pain level per day')}>
+                {shown.map((d) => (
+                  <div key={d.day} className="flex h-full flex-1 flex-col justify-end" title={d.pain === undefined ? fmtShortDate(d.day, lang) : `${fmtShortDate(d.day, lang)}: ${d.pain}/10`}>
+                    {d.pain === undefined ? (
+                      <div className="mx-auto size-1 rounded-full bg-line-strong" />
+                    ) : (
+                      <div className="w-full rounded-t-[3px]" style={{ height: `${Math.max(10, d.pain * 10)}%`, background: painColor(d.pain) }} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
           <div className="mt-1.5 flex justify-between text-[11px] text-ink-3">
             <span>{fmtShortDate(shown[0].day, lang)}</span>
             <span>{t('today')}</span>
@@ -71,6 +94,7 @@ export function RecoveryProgress({ recovery, today }: { recovery: Recovery; toda
                 </span>
                 <span className="tabular-nums">
                   <b className="font-semibold">{w.minutes}</b> min · {w.walks} {t(w.walks === 1 ? 'walk' : 'walks')}
+                  {w.avgPain !== null && <span className="text-ink-3"> · {t('pain {n}', { n: w.avgPain })}</span>}
                 </span>
               </div>
             ))}
