@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Cardio, DayTemplate, Entry, Exercise, Food, Meta, Phase, Program, Recipe, Session, SetLog, Settings, WaterLog, WeightLog, Measurement, ProgressPhoto, Cover } from './types';
+import type { Cardio, DayTemplate, Entry, Exercise, Food, Meta, Phase, Program, Recipe, Session, SetLog, Settings, WaterLog, WeightLog, Measurement, ProgressPhoto, Cover, PainLog } from './types';
 import { seedFoods, seedRecipes } from './seed';
 import { suggestTargets } from '../lib/targets';
 import { DEFAULT_TZ } from '../lib/dates';
@@ -26,6 +26,7 @@ export class LogbookDB extends Dexie {
   measurements!: EntityTable<Measurement, 'id'>;
   photos!: EntityTable<ProgressPhoto, 'id'>;
   covers!: EntityTable<Cover, 'id'>;
+  pain!: EntityTable<PainLog, 'day'>;
 
   constructor(name = 'logbook') {
     super(name);
@@ -55,6 +56,8 @@ export class LogbookDB extends Dexie {
     });
     // Studio redesign: optional cover photos for workout days and exercises.
     this.version(4).stores({ covers: 'id' });
+    // Recovery: daily pain level.
+    this.version(5).stores({ pain: 'day' });
   }
 }
 

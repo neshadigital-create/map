@@ -180,3 +180,9 @@ export async function setWalkCheckin(day: string, minutes: number | null, note?:
     at: existing?.at ?? Date.now(),
   });
 }
+
+/** Pain level for a day (0-10); null clears it. */
+export async function setPain(day: string, level: number | null) {
+  if (level === null) await db.pain.delete(day);
+  else await db.pain.put({ day, level: Math.max(0, Math.min(10, Math.round(level))), at: Date.now() });
+}
