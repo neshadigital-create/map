@@ -6,6 +6,8 @@ import { Card, IconButton, Label } from '../../components/ui';
 import { Bar } from '../../components/Ring';
 import { GradientRing } from '../../components/GradientRing';
 import { PhotoCard } from '../../components/Photo';
+import { RecoveryCard } from '../recovery/RecoveryCard';
+import { inRecovery } from '../../lib/recovery';
 import { dayCoverId } from '../../lib/covers';
 import { phaseLabel } from '../../lib/training';
 import { Icon } from '../../components/Icon';
@@ -59,7 +61,13 @@ export function TodayScreen() {
       <WelcomeCard />
       <CaloriesHero tot={tot} tg={tg} week={week} />
       <MacroCard tot={tot} tg={tg} week={week} />
-      <WorkoutCard today={today} tz={settings.timezone} />
+      {inRecovery(settings.recovery, today) ? (
+        <div className="pt-2">
+          <RecoveryCard recovery={settings.recovery!} today={today} />
+        </div>
+      ) : (
+        <WorkoutCard today={today} tz={settings.timezone} />
+      )}
       {settings.eatingWindow.enabled && (
         <EatingWindowCard start={settings.eatingWindow.start} end={settings.eatingWindow.end} tz={settings.timezone} lastMealAt={lastMealAt} />
       )}

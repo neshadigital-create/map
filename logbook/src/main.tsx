@@ -27,6 +27,12 @@ async function boot() {
       await fixTrufflePenne();
       await db.meta.put({ key: 'fix-truffle-penne-v1', value: Date.now() });
     }
+    // One-time: recovery mode from my surgery on Mon 11 Jan 2027 (open-ended, at least a month).
+    if (!(await db.meta.get('recovery-2027-v1'))) {
+      const cur = await db.settings.get('settings');
+      if (cur && !cur.recovery) await db.settings.update('settings', { recovery: { enabled: true, start: '2027-01-11' } });
+      await db.meta.put({ key: 'recovery-2027-v1', value: Date.now() });
+    }
     // One-time: hard sets are 8-10 reps.
     if (!(await db.meta.get('plan-yearone-reps-v2'))) {
       await fillHardSetReps();

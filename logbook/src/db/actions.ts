@@ -159,3 +159,24 @@ export async function fixTrufflePenne() {
   });
   return changed;
 }
+
+/**
+ * Recovery check-in: one walk per day. minutes = null removes that day's check-in
+ * (other walks or treadmill sessions logged separately are kept).
+ */
+export async function setWalkCheckin(day: string, minutes: number | null, note?: string) {
+  const existing = (await db.cardio.where('day').equals(day).toArray()).find((c) => c.checkin);
+  if (minutes === null || minutes <= 0) {
+    if (existing) await db.cardio.delete(existing.id);
+    return;
+  }
+  await db.cardio.put({
+    id: existing?.id ?? uid(),
+    day,
+    type: 'walk',
+    minutes,
+    note: note?.trim() || undefined,
+    checkin: true,
+    at: existing?.at ?? Date.now(),
+  });
+}

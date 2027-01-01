@@ -116,6 +116,8 @@ export interface Settings {
   restTimerSec: number;
   /** My weeks (training, food averages, weekly review) start on Sunday (0, default) or Monday (1). */
   trainingWeekStartsOn?: 0 | 1;
+  /** Recovery mode (e.g. after surgery): gym paused, a daily walk check-in instead. */
+  recovery?: Recovery;
   meals: Meal[];
 }
 
@@ -228,6 +230,14 @@ export interface SetLog {
   at: number;
 }
 
+export interface Recovery {
+  enabled: boolean;
+  /** First day of recovery (YYYY-MM-DD) */
+  start: string;
+  /** Optional last day; open-ended when missing */
+  end?: string;
+}
+
 export type CardioType = 'treadmill' | 'walk';
 
 export interface Cardio {
@@ -240,6 +250,8 @@ export interface Cardio {
   speedKmh?: number;
   steps?: number;
   note?: string;
+  /** Logged from the recovery "I walked today" check-in */
+  checkin?: boolean;
   at: number;
 }
 
